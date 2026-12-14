@@ -5,6 +5,7 @@ description: 'Uses a proposal phase followed by execution only after the user ap
 
 # Approval Workflow
 
+Use stable, unique alphanumeric IDs (`1A`, `1B`) for items across proposals and reports.
 Use two phases for every user request.
 
 ## 1. Propose
