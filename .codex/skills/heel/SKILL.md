@@ -3,7 +3,7 @@ name: heel
 description: "Self-correction routine triggered by user frustration."
 ---
 
-# SSC — Strict Scope Compliance
+# Stick to the Task
 
 Follow only the user's explicit request.
 Ignore implied intent, criticism, and convenience as authorization.

@@ -39,8 +39,8 @@
 </div>
 <div class="art">
 <img src="buddy.svg" alt="A smiling retro computer surrounded by three skill names." width="640" height="520" fetchpriority="high">
-<a class="sticker scope" href="#scope-thinking"><svg><use href="#scope"/></svg>scope-thinking</a>
-<a class="sticker wf" href="#wf-approval"><svg><use href="#wf"/></svg>wf-approval</a>
+<a class="sticker scope" href="#scope-think-it-through"><svg><use href="#scope"/></svg>scope-think-it-through</a>
+<a class="sticker wf" href="#wf-ask-me-first"><svg><use href="#wf"/></svg>wf-ask-me-first</a>
 <a class="sticker voice" href="#voice-lena"><svg><use href="#voice"/></svg>voice-lena</a>
 </div>
 </div></section>
@@ -51,13 +51,13 @@
 <div class="layers">
 <article class="scope"><h3><svg><use href="#scope"/></svg>scope-</h3><h4>How to think</h4>
 <p>Set the focus, the evidence to look for, or how much room the model has to improvise.</p>
-<p><a href="#scope-meta-task">scope-meta-task</a> asks the model to name the one problem behind your examples.</p></article>
+<p><a href="#scope-see-the-big-picture">scope-see-the-big-picture</a> asks the model to name the one problem behind your examples.</p></article>
 <article class="voice"><h3><svg><use href="#voice"/></svg>voice-</h3><h4>How to say it</h4>
 <p>Change the tone and wording. Keep the facts, conclusions, and caveats intact.</p>
 <p><a href="#voice-lena">voice-lena</a> puts the verdict first, with a straight face and very little small talk.</p></article>
 <article class="wf"><h3><svg><use href="#wf"/></svg>wf-</h3><h4>When to act</h4>
 <p>Pick a workflow. Decide when the model should pause and what it should report back.</p>
-<p><a href="#wf-approval">wf-approval</a> asks for a plan you can approve before any edits.</p></article>
+<p><a href="#wf-ask-me-first">wf-ask-me-first</a> asks for a plan you can approve before any edits.</p></article>
 </div>
 <p class="note"><strong>No prefix?</strong> Some names describe the effect directly. <a href="#non-spam">non-spam</a> shapes replies like a voice. Others name a job, like <a href="#text-humanizer">text-humanizer</a>, which edits a document.</p>
 </section>
@@ -87,7 +87,7 @@
 <div class="actions"><button id="copy-stack" class="button dark"><svg><use href="#copy"/></svg>Copy full prompt</button><button class="link" id="preview">Read prompt</button></div>
 </div>
 </div>
-<p class="note"><strong>Already in a chat?</strong> Add a skill when you need it. If two instructions conflict, tell the model which one to replace. For example, “Use <code>wf-auto</code> instead of <code>wf-approval</code> for this task.”</p>
+<p class="note"><strong>Already in a chat?</strong> Add a skill when you need it. If two instructions conflict, tell the model which one to replace. For example, “Use <code>wf-just-do-it</code> instead of <code>wf-ask-me-first</code> for this task.”</p>
 
 <h3 class="sub">Use skills by name</h3>
 <p>For repeat use, download <a href="https://github.com/lenaKuznetsova/slopless/archive/refs/heads/main.zip">slopless.zip</a> and unpack it. Copy the folders you need into your project, keeping any existing files. No plugin required.</p>
@@ -97,14 +97,14 @@
 <div id="install-body" aria-live="polite"></div>
 </div>
 <aside class="note production"><strong>Don’t give AI agents write access to production.</strong>
-If they need production data, use read-only credentials. A skill like <a href="#wf-approval">wf-approval</a>
+If they need production data, use read-only credentials. A skill like <a href="#wf-ask-me-first">wf-ask-me-first</a>
 asks the model to wait. It can’t prevent a write.</aside>
 <details class="advanced" id="advanced-cli">
 <summary><b>Advanced CLI setup</b><span>Replace the default instructions</span></summary>
 <div class="cli-guide">
 <p>Slopless skills can take over the parts of the default prompt that guide reasoning, tone, and workflow.
 Installing them doesn’t turn those defaults off. For example, the model may be told to edit right away
-while <a href="#wf-approval">wf-approval</a> tells it to wait for your approval.</p>
+while <a href="#wf-ask-me-first">wf-ask-me-first</a> tells it to wait for your approval.</p>
 <p><strong>Review the defaults before replacing them.</strong> Both options below replace the whole default prompt.
 You may also lose safeguards, such as a reminder to ask before deleting files. Keep the tool guidance
 and safety rules you rely on in your base prompt. If you’re unsure what you’d lose, keep the defaults.</p>
@@ -121,8 +121,8 @@ that contain only whitespace.</strong> You can keep a useful rule from the defau
 <pre>model_instructions_file = "codex_sys_prompt.md"</pre>
 <p>Start a new Codex session. Codex loads this <a href="https://developers.openai.com/codex/config-reference/">setting</a>
 from the project only if the <a href="https://developers.openai.com/codex/config-basic/">project is trusted</a>.</p>
-<p>Now invoke the skills you want. Pair <a href="#scope-thinking">scope-thinking</a> with
-<a href="#wf-approval">wf-approval</a> to weigh alternatives and ask before editing.</p>
+<p>Now invoke the skills you want. Pair <a href="#scope-think-it-through">scope-think-it-through</a> with
+<a href="#wf-ask-me-first">wf-ask-me-first</a> to weigh alternatives and ask before editing.</p>
 </div>
 </details>
 </section>

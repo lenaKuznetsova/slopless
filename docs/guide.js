@@ -3,13 +3,13 @@ const $ = selector => document.querySelector(selector);
 const icon = name => '<svg aria-hidden="true"><use href="#'+name+'"/></svg>';
 const families = {scope:'Scope', voice:'Voice', wf:'Workflow', other:'Other'};
 const skills = [
-  ['scope-thinking', 'Ask for evidence before the model settles on an answer.',
+  ['scope-think-it-through', 'Ask for evidence before the model settles on an answer.',
     'Use it when the first explanation sounds a little too convenient. It asks for competing explanations, evidence that separates them, and a clear distinction between facts and assumptions.',
     'Why did sign-ups drop on Monday? What would rule out a tracking problem?'],
   ['scope-do-as-i-say', 'Follow my instructions and carry out the decisions I’ve made.',
     'Use it when you know what you want done. The model takes your observations seriously, checks its own claims against evidence, and works through the full request without substituting a different task.',
     'Fix the wrong dates in both the CSV and the preview. The screenshot only shows the preview.'],
-  ['scope-meta-task', 'Find one underlying problem behind a collection of examples.',
+  ['scope-see-the-big-picture', 'Find one underlying problem behind a collection of examples.',
     'The model starts by stating the central task. If the examples point in different directions, it asks which one matters most before chasing individual fixes.',
     'These three onboarding emails confuse new users. What decision are we failing to explain?'],
   ['scope-work-with-me', 'Work with me one step at a time. Let me steer.',
@@ -18,17 +18,17 @@ const skills = [
   ['scope-dont-move', 'Use only the information and actions I explicitly allow.',
     'Use it when the conversation already contains what you need. The model needs explicit permission to read files, inspect Git history, write or run temporary scripts, or do research.',
     'Explain the error using only the log excerpt I pasted.'],
-  ['scope-ssc', 'Limit changes to the exact problem you confirmed.',
-    'SSC means Strict Scope Compliance. Existing code outside the request stays as it is. Use it when “while I’m here” changes would make review harder.',
+  ['scope-stick-to-the-task', 'Limit changes to the exact problem you confirmed.',
+    'Existing code outside the request stays as it is. Use it when “while I’m here” changes would make review harder.',
     'Rename the Download button to Export. Keep the existing handler.'],
-  ['scope-lean', 'Choose the fewest concepts that cover the requirements.',
+  ['scope-keep-it-simple', 'Choose the fewest concepts that cover the requirements.',
     'Useful when a small feature is turning into a framework. The model looks for things to remove, combine, or reuse. A shorter file is not the goal.',
     'We have one theme and no plans for more. Do we need this theme registry?'],
-  ['scope-literally', 'Read your wording in context without inventing extra intent.',
+  ['scope-take-me-literally', 'Read your wording in context without inventing extra intent.',
     'Keep the natural interpretation that fits both the sentence and the task. If more than one plausible reading remains, ask instead of guessing.',
     'Sort the headings alphabetically. Leave the paragraphs under each heading in their current order.'],
-  ['scope-free', 'Invite alternatives and pushback without approving extra work.',
-    'This explicitly overrides scope-ssc for the current task. The model can challenge your premise and suggest a wider change, but needs your approval to make it.',
+  ['scope-challenge-me', 'Invite alternatives and pushback without approving extra work.',
+    'This explicitly overrides scope-stick-to-the-task for the current task. The model can challenge your premise and suggest a wider change, but needs your approval to make it.',
     'I’m considering a second queue for retries. Tell me if there’s a simpler approach.'],
   ['scope-finish-the-job', 'Take my decision as settled and finish the work it requires.',
     'Use it when the model stops halfway. If removing a field means changing both the form and its submission logic, both changes belong to the job. Redesigning the form doesn’t.',
@@ -39,14 +39,14 @@ const skills = [
   ['voice-lena', 'Lead with the verdict. Skip the corporate niceties.',
     'A blunt, deadpan voice with room for sarcasm and occasional profanity. Best for a private conversation where you want a frank opinion.',
     'Is this abstraction earning its keep?'],
-  ['wf-approval', 'Ask for an explicit yes before making changes.',
+  ['wf-ask-me-first', 'Ask for an explicit yes before making changes.',
     'The model can inspect the problem read-only, restate the intended result, explain the approach and ask for approval. Clarifying a detail is not approval. Afterward it compares the result with the proposal and reports deviations and their impact.',
     'Reorganize the installation section of the README. Keep all commands intact.'],
-  ['wf-auto', 'Finish an agreed task without routine check-ins.',
+  ['wf-just-do-it', 'Finish an agreed task without routine check-ins.',
     'The model chooses how to do the work inside your limits. It still asks when it needs a decision you haven’t delegated, and reports what it could not finish.',
     'Update all references to the renamed settings page in the help center.'],
-  ['wf-beer', 'Catch likely slips and flag irreversible effects before approval.',
-    'Like wf-approval, with an extra look at typos, contradictions, risks and what cannot be undone. After execution it explicitly says whether the result matched.',
+  ['wf-double-check-with-me', 'Catch likely slips and flag irreversible effects before approval.',
+    'Like wf-ask-me-first, with an extra look at typos, contradictions, risks and what cannot be undone. After execution it explicitly says whether the result matched.',
     'Archive all drafts older than 30 days. Explain what happens to shared links first.'],
   ['non-spam', 'Trim the previous reply and keep future answers focused.',
     'Invoke it directly after a rambling reply. It asks the model to rewrite that answer without repeating the actions, then keep the style for the rest of the chat. When loaded as part of a combination, it skips the replay.',
@@ -85,10 +85,10 @@ document.addEventListener('click', e => { if (!menu.contains(e.target)) toggleMe
 document.addEventListener('keydown', e => { if (e.key === 'Escape') toggleMenu(false); });
 
 const demos = {
-  'wf-approval': [
+  'wf-ask-me-first': [
     'I’ll check the current link against the release page, then change only the URL in the docs. I’m assuming it should point to the latest stable release. Do you approve?',
     'The model waits. After the edit, it reports any differences from the plan.'],
-  'scope-thinking': [
+  'scope-think-it-through': [
     'The URL works when I’m signed in but returns 404 in a private window. The release might be private. I’ll check access before replacing a valid link.',
     'The model looks for evidence that separates a bad URL from a permissions issue.'],
   'scope-do-as-i-say': [
@@ -119,7 +119,7 @@ for (const [name, [reply, lesson]] of Object.entries(demos)) {
 $('#choices button').click();
 
 const picks = {};
-for (const [key,label,initial] of [['scope','Reasoning','scope-do-as-i-say'], ['wf','Workflow','wf-approval'], ['voice','Voice','']]) {
+for (const [key,label,initial] of [['scope','Reasoning','scope-do-as-i-say'], ['wf','Workflow','wf-ask-me-first'], ['voice','Voice','']]) {
   const row = document.createElement('label');
   row.className = 'choice '+key;
   row.innerHTML = icon(key)+'<span>'+label+'<select></select><small></small></span>';

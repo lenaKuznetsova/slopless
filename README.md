@@ -22,13 +22,13 @@ There is no plugin: skills and agents use paths from the project root, so they w
 
 > [!WARNING]
 > **Don’t give AI agents write access to production.** If they need production data, use read-only
-> credentials. A skill like `wf-approval` asks the model to wait. It can’t prevent a write.
+> credentials. A skill like `wf-ask-me-first` asks the model to wait. It can’t prevent a write.
 
 ## Replace the default instructions (optional)
 
 The `scope-*`, `voice-*`, and `wf-*` skills are designed to replace the behavioral parts of the default
 system prompt. Installing them doesn't remove the defaults. If both are active, they can conflict.
-For example, `wf-approval` asks the model to wait for your approval, while the default instructions
+For example, `wf-ask-me-first` asks the model to wait for your approval, while the default instructions
 may tell it to start editing right away.
 
 **Review the defaults before replacing them.** Both options below replace the whole default prompt.
@@ -65,8 +65,8 @@ Start a new Codex session. [Project configuration](https://developers.openai.com
 loads only in trusted projects. [`model_instructions_file`](https://developers.openai.com/codex/config-reference/)
 replaces the built-in model instructions.
 
-In either tool, invoke the skills you want for the task. For example, combine `scope-thinking` with
-`wf-approval` to have the model weigh alternatives and ask before making changes.
+In either tool, invoke the skills you want for the task. For example, combine `scope-think-it-through` with
+`wf-ask-me-first` to have the model weigh alternatives and ask before making changes.
 
 ## Contributing
 
