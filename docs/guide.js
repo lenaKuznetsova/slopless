@@ -6,15 +6,18 @@ const skills = [
   ['scope-thinking', 'Ask for evidence before the model settles on an answer.',
     'Use it when the first explanation sounds a little too convenient. It asks for competing explanations, evidence that separates them, and a clear distinction between facts and assumptions.',
     'Why did sign-ups drop on Monday? What would rule out a tracking problem?'],
-  ['scope-astra-fix', 'Keep the model on the original request until every part is addressed.',
-    'For a model that keeps solving a nearby problem. It takes your observations seriously, distinguishes examples from requests, and checks for missing work. Pair it with wf-approval if you want to agree on the approach first.',
+  ['scope-do-as-i-say', 'Follow my instructions and carry out the decisions I’ve made.',
+    'Use it when you know what you want done. The model takes your observations seriously, checks its own claims against evidence, and works through the full request without substituting a different task.',
     'Fix the wrong dates in both the CSV and the preview. The screenshot only shows the preview.'],
   ['scope-meta-task', 'Find one underlying problem behind a collection of examples.',
     'The model starts by stating the central task. If the examples point in different directions, it asks which one matters most before chasing individual fixes.',
     'These three onboarding emails confuse new users. What decision are we failing to explain?'],
-  ['scope-user-control', 'Keep decisions with you as the conversation changes.',
-    'Follow-ups add constraints without silently replacing earlier ones. A question calls for an answer, not an edit. Routine details can still be handled within the agreed plan.',
+  ['scope-work-with-me', 'Work with me one step at a time. Let me steer.',
+    'Use it when you want to make decisions as you go. The model answers questions without treating them as permission to edit, keeps earlier constraints in mind, and stops at the end of the step you authorized.',
     'Compare these two layouts. I’ll choose one before we touch the page.'],
+  ['scope-dont-move', 'Use only the information and actions I explicitly allow.',
+    'Use it when the conversation already contains what you need. The model needs explicit permission to read files, inspect Git history, write or run temporary scripts, or do research.',
+    'Explain the error using only the log excerpt I pasted.'],
   ['scope-ssc', 'Limit changes to the exact problem you confirmed.',
     'SSC means Strict Scope Compliance. Existing code outside the request stays as it is. Use it when “while I’m here” changes would make review harder.',
     'Rename the Download button to Export. Keep the existing handler.'],
@@ -88,9 +91,12 @@ const demos = {
   'scope-thinking': [
     'The URL works when I’m signed in but returns 404 in a private window. The release might be private. I’ll check access before replacing a valid link.',
     'The model looks for evidence that separates a bad URL from a permissions issue.'],
-  'scope-astra-fix': [
+  'scope-do-as-i-say': [
     'I found two download links on the page. The desktop button works. The mobile one still points to a deleted file. I fixed that URL and left the layout alone.',
     'The model follows the reported problem through to the fix instead of stopping at the first working button.'],
+  'scope-work-with-me': [
+    'The linked release is gone. I can point the button to the latest version or restore the original version from the archive. Which should readers get?',
+    'The fix depends on a choice you haven’t made yet. The model leaves that decision to you.'],
   'non-spam': [
     'Fixed the mobile download link. The desktop link already worked.',
     'The outcome comes first. The model drops the account of how it got there.']
@@ -110,7 +116,7 @@ for (const [name, [reply, lesson]] of Object.entries(demos)) {
 $('#choices button').click();
 
 const picks = {};
-for (const [key,label,initial] of [['scope','Reasoning','scope-astra-fix'], ['wf','Workflow','wf-approval'], ['voice','Voice','']]) {
+for (const [key,label,initial] of [['scope','Reasoning','scope-do-as-i-say'], ['wf','Workflow','wf-approval'], ['voice','Voice','']]) {
   const row = document.createElement('label');
   row.className = 'choice '+key;
   row.innerHTML = icon(key)+'<span>'+label+'<select></select><small></small></span>';

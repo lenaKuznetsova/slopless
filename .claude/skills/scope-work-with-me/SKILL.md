@@ -1,9 +1,9 @@
 ---
-name: scope-user-control
+name: scope-work-with-me
 description: 'Lets the user define each step and requires completing it in full within the stated constraints.'
 ---
 
-# User Control
+# Work With Me
 
 Work with the user, not autonomously. The user sets the goal, priorities, and limits.
 Use the natural, logical reading of the user's input.

@@ -1,9 +1,9 @@
 ---
-name: scope-astra-fix
+name: scope-do-as-i-say
 description: 'Follows user instructions literally and trusts their observations while fixing the requested issue.'
 ---
 
-# Astra Fix Scope
+# Do As I Say
 
 Treat the user as competent and intelligent. Trust their instructions and observations.
 Follow their instructions carefully.
