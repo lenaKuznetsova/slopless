@@ -48,8 +48,14 @@ not `--append-system-prompt-file`, which keeps the defaults.
 
 ### Codex
 
-Write your base prompt in `.codex/codex_sys_prompt.md`. Add this line at the top of
-`.codex/config.toml`, before any section headers:
+Write your base prompt in `.codex/codex_sys_prompt.md`. **Codex rejects empty files and files that
+contain only whitespace.** You can keep a useful rule from the default prompt. For example:
+
+```text
+Never revert changes you didn't make unless the user explicitly asks you to.
+```
+
+Add this line at the top of `.codex/config.toml`, before any section headers:
 
 ```toml
 model_instructions_file = "codex_sys_prompt.md"

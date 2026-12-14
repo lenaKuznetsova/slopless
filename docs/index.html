@@ -114,8 +114,10 @@ and safety rules you rely on in your base prompt. If you’re unsure what you’
 <p>The <a href="https://code.claude.com/docs/en/cli-reference#system-prompt-flags">Claude Code CLI</a> also
 supports <code>--append-system-prompt-file</code>, but that keeps the defaults.</p>
 <h4>Codex</h4>
-<p>Save your base prompt as <code>.codex/codex_sys_prompt.md</code>. Add this line to the top of
-<code>.codex/config.toml</code>, before any section headers:</p>
+<p>Save your base prompt as <code>.codex/codex_sys_prompt.md</code>. <strong>Codex rejects empty files and files
+that contain only whitespace.</strong> You can keep a useful rule from the default prompt. For example:</p>
+<pre>Never revert changes you didn't make unless the user explicitly asks you to.</pre>
+<p>Add this line at the top of <code>.codex/config.toml</code>, before any section headers:</p>
 <pre>model_instructions_file = "codex_sys_prompt.md"</pre>
 <p>Start a new Codex session. Codex loads this <a href="https://developers.openai.com/codex/config-reference/">setting</a>
 from the project only if the <a href="https://developers.openai.com/codex/config-basic/">project is trusted</a>.</p>
