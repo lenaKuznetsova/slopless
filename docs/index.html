@@ -96,7 +96,33 @@
 <button aria-pressed="true" data-tool="claude">Claude Code</button><button aria-pressed="false" data-tool="codex">Codex</button></div>
 <div id="install-body" aria-live="polite"></div>
 </div>
-<p class="note">Skills are written instructions. They don’t enforce permissions. Keep your tool’s approval settings for actions that need a hard stop.</p>
+<aside class="note production"><strong>Don’t give AI agents write access to production.</strong>
+If they need production data, use read-only credentials. A skill like <a href="#wf-approval">wf-approval</a>
+asks the model to wait. It can’t prevent a write.</aside>
+<details class="advanced" id="advanced-cli">
+<summary><b>Advanced CLI setup</b><span>Replace the default instructions</span></summary>
+<div class="cli-guide">
+<p>Slopless skills can take over the parts of the default prompt that guide reasoning, tone, and workflow.
+Installing them doesn’t turn those defaults off. For example, the model may be told to edit right away
+while <a href="#wf-approval">wf-approval</a> tells it to wait for your approval.</p>
+<p><strong>Review the defaults before replacing them.</strong> Both options below replace the whole default prompt.
+You may also lose safeguards, such as a reminder to ask before deleting files. Keep the tool guidance
+and safety rules you rely on in your base prompt. If you’re unsure what you’d lose, keep the defaults.</p>
+<h4>Claude Code</h4>
+<p>Save your base prompt as <code>.claude/claude_sys_prompt.md</code>. From the project root, start a new conversation:</p>
+<pre>claude --system-prompt-file .claude/claude_sys_prompt.md</pre>
+<p>The <a href="https://code.claude.com/docs/en/cli-reference#system-prompt-flags">Claude Code CLI</a> also
+supports <code>--append-system-prompt-file</code>, but that keeps the defaults.</p>
+<h4>Codex</h4>
+<p>Save your base prompt as <code>.codex/codex_sys_prompt.md</code>. Add this line to the top of
+<code>.codex/config.toml</code>, before any section headers:</p>
+<pre>model_instructions_file = "codex_sys_prompt.md"</pre>
+<p>Start a new Codex session. Codex loads this <a href="https://developers.openai.com/codex/config-reference/">setting</a>
+from the project only if the <a href="https://developers.openai.com/codex/config-basic/">project is trusted</a>.</p>
+<p>Now invoke the skills you want. Pair <a href="#scope-thinking">scope-thinking</a> with
+<a href="#wf-approval">wf-approval</a> to weigh alternatives and ask before editing.</p>
+</div>
+</details>
 </section>
 
 <section id="library" class="band"><div class="wrap">

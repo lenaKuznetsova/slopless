@@ -91,10 +91,16 @@ textarea{width:100%;padding:.85rem;resize:vertical;min-height:6rem;margin:.5rem 
 .sub{font-size:2rem;margin:3.6rem 0 1.1rem;letter-spacing:-.045em}
 .sub+p{max-width:46rem;font-size:1.1rem}
 .install{margin-top:1.6rem}
+.production{max-width:none;padding:1rem 1.25rem;background:#fff4bb;border-left:4px solid var(--ink);color:var(--ink)}
+.production strong{display:block;margin-bottom:.3rem}
 #platform,#filters{gap:.7rem}
 #install-body{margin-top:1.35rem}
 #install-body p{margin-block:.75rem;max-width:53rem}
-#install-body pre{margin:0;background:#f3f1fa;padding:1rem 1.25rem;border-radius:.65rem}
+#install-body pre,.cli-guide pre{margin:0;background:#f3f1fa;padding:1rem 1.25rem;border-radius:.65rem}
+.advanced{margin-top:1.75rem;border:var(--line);border-radius:1rem;overflow:hidden;--color:var(--purple)}
+.advanced summary{background:#f1eeff;padding:1rem 1.25rem;grid-template-columns:auto 1fr 1.6rem;font-weight:700}
+.cli-guide{padding:1.25rem;max-width:56rem}
+.cli-guide p+p,.cli-guide pre,.cli-guide pre+p{margin-top:1rem}
 pre{white-space:pre-wrap;overflow-wrap:anywhere}
 .line{justify-content:space-between;gap:1rem}
 .search{display:flex;gap:.6rem;padding:.68rem .92rem;max-width:100%}
@@ -124,6 +130,7 @@ dialog pre{overflow:auto;max-height:55vh;padding:1rem;background:#f1eeff}
 .split{gap:4%}.chat{padding:1.4rem}
 }
 @media(max-width:800px){
+.advanced summary{grid-template-columns:1fr auto}
 .bar{height:4.35rem;gap:1rem}.brand{font-size:1.55rem}.brand img{width:34px;height:34px}
 nav{display:none;position:absolute;top:100%;left:0;right:0;border-bottom:var(--line);background:var(--paper);padding:1rem 5% 2rem}
 nav.open{display:grid}.git{margin-left:auto}#menu-toggle{display:flex;font-size:1.3rem}

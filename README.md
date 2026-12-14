@@ -20,6 +20,10 @@ to by path.
 
 There is no plugin: skills and agents use paths from the project root, so they work only inside a project.
 
+> [!WARNING]
+> **Don’t give AI agents write access to production.** If they need production data, use read-only
+> credentials. A skill like `wf-approval` asks the model to wait. It can’t prevent a write.
+
 ## Replace the default instructions (optional)
 
 The `scope-*`, `voice-*`, and `wf-*` skills are designed to replace the behavioral parts of the default
@@ -27,9 +31,9 @@ system prompt. Installing them doesn't remove the defaults. If both are active, 
 For example, `wf-approval` asks the model to wait for your approval, while the default instructions
 may tell it to start editing right away.
 
-To use skills for behavior, start with a short base prompt. Keep only the instructions you always
-want, including any tool guidance and safety rules you rely on. The settings below replace the
-**whole default prompt**, not just its behavioral instructions.
+**Review the defaults before replacing them.** Both options below replace the whole default prompt.
+You may also lose safeguards, such as a reminder to ask before deleting files. Keep the tool guidance
+and safety rules you rely on in your base prompt. If you’re unsure what you’d lose, keep the defaults.
 
 ### Claude Code
 
