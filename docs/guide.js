@@ -30,9 +30,9 @@ const skills = [
   ['scope-free', 'Invite alternatives and pushback without approving extra work.',
     'This explicitly overrides scope-ssc for the current task. The model can challenge your premise and suggest a wider change, but needs your approval to make it.',
     'I’m considering a second queue for retries. Tell me if there’s a simpler approach.'],
-  ['scope-fable-fix', 'Treat settled decisions as premises and follow through on them.',
-    'Use when the model keeps reopening a choice you already made. Necessary consequences within scope are part of the task. This skill also restricts delegation to non-Fable models.',
-    'We’ve decided to remove the middle-name field. Update the form and its submission logic together.'],
+  ['scope-finish-the-job', 'Take my decision as settled and finish the work it requires.',
+    'Use it when the model stops halfway. If removing a field means changing both the form and its submission logic, both changes belong to the job. Redesigning the form doesn’t.',
+    'Remove the middle-name field from registration. Users must be able to sign up without it.'],
   ['voice-asd-ste100', 'Use consistent terms and one idea per sentence.',
     'For instructions and procedures. It applies principles of simplified technical English, including active voice, in the language you’re already using.',
     'Explain how to restore a saved draft. Call it a draft throughout.'],
@@ -97,6 +97,9 @@ const demos = {
   'scope-work-with-me': [
     'The linked release is gone. I can point the button to the latest version or restore the original version from the archive. Which should readers get?',
     'The fix depends on a choice you haven’t made yet. The model leaves that decision to you.'],
+  'scope-finish-the-job': [
+    'The docs page gets its download link from the release manifest. I corrected the URL there and regenerated the page. The button now downloads the intended file.',
+    'Changing the source alone would have left the page broken. The model carries the fix through to the requested result.'],
   'non-spam': [
     'Fixed the mobile download link. The desktop link already worked.',
     'The outcome comes first. The model drops the account of how it got there.']

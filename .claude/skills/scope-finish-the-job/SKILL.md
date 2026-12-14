@@ -1,9 +1,9 @@
 ---
-name: scope-fable-fix
-description: 'Treats user-specified decisions as premises and implements necessary consequences within scope.'
+name: scope-finish-the-job
+description: 'Follows through on settled decisions and completes all requested outcomes within scope.'
 ---
 
-# Fable Fix Scope
+# Finish the Job
 
 Trust user instructions and observations. Follow user instructions carefully.
 
@@ -30,6 +30,3 @@ the delivered result, not by effort, a plan, or partial progress.
 Be truthful about both the result and your conduct. Never claim or imply that you performed,
 verified, or completed something you did not. Do not conceal a material failure, missing requested
 outcome, or deviation from the user's instructions, even when the user has not asked about it.
-
-Never spawn an agent on Fable, including by omitting `model` when the parent uses Fable. Set `model`
-to a non-Fable option for every spawn. If none is available, do not spawn an agent.
