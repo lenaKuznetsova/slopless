@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 520" fill="none">
+ <defs>
+   <pattern id="dots" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.25" fill="#241934" opacity=".33"/></pattern>
+   <pattern id="scan" width="4" height="5" patternUnits="userSpaceOnUse"><path d="M0 1H4" stroke="#90ffbf" opacity=".09"/></pattern>
+   <path id="spark" d="M0-25Q3-3 20 0Q3 3 0 25Q-3 3-20 0Q-3-3 0-25Z" fill="#1e1928" stroke="#1e1928" stroke-width="3" stroke-linejoin="round"/>
+   <path id="wire" d="M390 383C540 352 573 381 548 404C527 424 477 412 503 387C535 356 634 406 555 455"/>
+   <path id="screen" d="M204 141Q290 129 376 139Q401 141 405 165Q412 211 405 264Q402 287 381 291Q301 305 207 296Q180 294 178 269Q171 217 178 171Q181 145 204 141Z"/>
+ </defs>
+ <ellipse cx="339" cy="452" rx="214" ry="19" fill="#9273d6" opacity=".54"/>
+ <path d="M110 456h394m-430 0h22m421 0h26" stroke="#201928" stroke-width="3.5" stroke-linecap="round"/>
+ <g stroke="#1c1725" stroke-width="5.5" stroke-linejoin="round" stroke-linecap="round">
+ <use href="#wire" stroke-width="10"/>
+ <use href="#wire" stroke-width="2.7" stroke="#fef9eb"/>
+ <g transform="rotate(-5 310 280)">
+ <!-- Feet and base -->
+ <path d="M186 372v48q0 12 13 14l206 8q14 1 24-4l61-26q6-4 6-16v-29Z" fill="#1c1725"/>
+ <path d="M181 371v45q0 11 13 12l218 7 11-2v-53Z" fill="#eee7d7"/>
+ <path d="M410 431l10-50 71-18v39q0 9-9 12l-60 21h-12Z" fill="#b9aacb"/>
+ <path d="M188 408l226 6v-29l-226-4Z" fill="#b9aacb" stroke="none"/>
+ <!-- Casing -->
+ <path d="M153 104Q155 85 176 81L256 64Q266 62 280 64L490 84Q514 86 516 110L516 355Q516 379 496 386L435 410Q425 414 406 413L163 402Q137 401 137 375Z" fill="#b6a8c9"/>
+ <path d="M155 96Q159 85 178 81L258 65Q266 63 282 64L488 83Q508 85 512 99L425 119Z" fill="#fffdf3"/>
+ <path d="M455 120l58-14v247q0 20-16 29l-52 20 7-25Z" fill="url(#dots)" stroke="none"/>
+ <path d="M137 112Q137 80 171 82L413 98Q443 100 444 132V385Q443 416 413 414L165 404Q136 403 136 372Z" fill="#fdf9e9"/>
+ <path d="M147 350v23q0 20 19 21l244 10q22 1 23-20V132" stroke-width="12" stroke="#dfd5d3"/>
+ <path d="M172 117Q289 104 403 124Q421 127 423 149Q433 230 420 288Q416 310 394 313Q281 325 177 312Q158 309 155 287Q147 215 154 141Q156 122 172 117Z" fill="#c6bace" stroke-width="4.3"/>
+ <path d="M157 289l31-31 204-9 26 45q-4 14-24 17-120 12-214 0-16-3-23-22" fill="#fff" stroke="none"/>
+ <use href="#screen" fill="#231f32"/>
+ <use href="#screen" fill="url(#scan)" stroke-width="5"/>
+ <path d="M191 202q-1-42 17-44l34-3" stroke="#51495e" stroke-width="7"/>
+ <path d="M260 153h7" stroke="#51495e" stroke-width="7"/>
+ <!-- Pixel face -->
+ <g fill="#91ffbc" stroke="none">
+ <path d="M236 186h10v-6h15v6h6v32h-6v7h-16v-7h-9Zm83 1h8v-6h15v6h7v32h-7v7h-15v-7h-8Z"/>
+ <path d="M256 238h12v10h12v6h27v-6h12v-10h12v15h-9v8h-12v5h-34v-5h-11v-8h-9Z"/>
+ <path d="M211 231h25v10h-25zm139 1h25v10h-25z" fill="#ff9ac2"/>
+ </g>
+ <!-- Vents -->
+ <g stroke-width="6">
+ <path d="M460 165v68m12-71v67m12-71v67m12-70v66m9-69v66"/>
+ <path d="M461 343v35m11-39v35m11-39v35m11-39v35m10-38v33" stroke-width="4.5"/>
+ </g>
+ <path d="M277 350l123 5" stroke-width="14"/>
+ <path d="M282 348l114 4" stroke="#83768f" stroke-width="3"/>
+ <path d="M375 375l24 1" stroke-width="7"/>
+ <rect x="162" y="338" width="41" height="38" rx="8" fill="#b6f1c1" stroke-width="4"/>
+ <path d="M174 351l6 6-6 6m11 1h7" stroke-width="3.5"/>
+ <circle cx="239" cy="359" r="5" fill="#ffbf43" stroke-width="3.5"/>
+ </g>
+ <!-- Mouse -->
+ <path d="M475 452q-4-15 17-27 21-12 44-3 17 6 22 22 4 14-9 19l-59 8q-13 0-15-19Z" fill="#fcf7e9"/>
+ <path d="M476 451q3 10 14 9l56-8q10-2 10-10 8 15-6 21l-58 8q-14 3-16-20Z" fill="#b6a8c9" stroke-width="3.5"/>
+ <path d="M513 418q21 14 17 35m-39-26 30 9" stroke-width="3.5"/>
+ </g>
+ <use href="#spark" transform="translate(121 188) scale(.8)"/>
+ <use href="#spark" transform="translate(96 220) scale(.38)"/>
+ <use href="#spark" transform="translate(553 155) scale(.62)"/>
+ <use href="#spark" transform="translate(212 45) scale(.5)"/>
+ <use href="#spark" transform="translate(375 467) scale(.59)"/>
+ <path d="M126 318l-25-3m32-13-19-14m35 8-7-22M446 65l13-27m-30 20 1-24m33 43 23-13" stroke="#201928" stroke-width="5" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>slopless — Behavior skills for Claude Code &amp; Codex</title>
+<meta name="description" content="A hands-on guide to slopless. Pick how your AI reasons, writes, and asks for approval. Combine skills or copy a prompt straight into your chat.">
+<meta name="theme-color" content="#c7b6ff">
+<link rel="icon" href="mark.svg">
+<link rel="preload" href="fonts/sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script defer src="prompts.js"></script>
+<script defer src="guide.js"></script>
+</head>
+<body id="top">
+<svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<symbol id="github" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M12 .7a11.6 11.6 0 0 0-3.66 22.6c.58.1.8-.25.8-.56v-2.15c-3.25.71-3.94-1.38-3.94-1.38-.53-1.35-1.29-1.7-1.29-1.7-1.05-.73.08-.71.08-.71 1.17.08 1.78 1.2 1.78 1.2 1.04 1.78 2.73 1.26 3.4.96.1-.75.4-1.26.74-1.55-2.6-.3-5.31-1.3-5.31-5.78 0-1.28.45-2.32 1.2-3.13-.12-.3-.52-1.48.12-3.1 0 0 .99-.32 3.21 1.2a11 11 0 0 1 5.85 0c2.23-1.52 3.21-1.2 3.21-1.2.64 1.62.24 2.8.12 3.1.75.81 1.2 1.85 1.2 3.13 0 4.5-2.73 5.47-5.33 5.76.42.36.79 1.07.79 2.16v3.2c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/></symbol>
+<symbol id="scope" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/><circle cx="12" cy="12" r="2" fill="currentColor"/></symbol>
+<symbol id="voice" viewBox="0 0 24 24"><path d="M4 3h16q2 0 2 2v11q0 2-2 2h-9l-6 4v-4H4q-2 0-2-2V5q0-2 2-2Z"/><path d="M7 10v2m3-5v8m4-7v6m3-4v2"/></symbol>
+<symbol id="wf" viewBox="0 0 24 24"><rect x="2" y="2" width="7" height="7" rx="1.5"/><rect x="15" y="15" width="7" height="7" rx="1.5"/><path d="M5.5 9v6q0 3.5 3.5 3.5h6M16 6l2 2 4-5"/></symbol>
+<symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 4V3H4Q3 3 3 4v11h1"/></symbol>
+<symbol id="terminal" viewBox="0 0 24 24"><path d="m4 6 6 6-6 6m9 0h7" stroke-width="2.5"/></symbol>
+<symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 4v15q6-1 10 2 4-3 10-2V4q-6-1-10 2v15"/></symbol>
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
+<symbol id="menu" viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></symbol>
+</svg>
+<header><div class="wrap bar">
+<a class="brand" href="#top"><img src="mark.svg" width="40" height="40" alt="">slopless</a>
+<nav id="main-nav"><a href="#naming">Naming</a><a href="#examples">Examples</a><a href="#start">Quick start</a><a href="#library">Skill library</a></nav>
+<a class="button git" href="https://github.com/lenaKuznetsova/slopless"><svg><use href="#github"/></svg>GitHub</a>
+<button id="menu-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="main-nav"><svg><use href="#menu"/></svg></button>
+</div></header>
+<main>
+<section class="hero"><div class="wrap hero-grid">
+<div class="intro">
+<h1>Same model.<br>Better <span>habits.<svg viewBox="0 0 300 31" preserveAspectRatio="none" aria-hidden="true"><path d="M4 21Q160 -4 293 14Q246 13 61 26" stroke="#ffe158" stroke-width="9" stroke-linejoin="round" fill="none"/></svg></span></h1>
+<p>Mix and match skills for Claude Code and Codex. Choose how your AI thinks, how it writes, and when it stops to ask you.</p>
+<div class="actions"><a href="#start" class="button dark"><svg><use href="#terminal"/></svg>Get started</a><a href="#library" class="button"><svg><use href="#book"/></svg>Browse skills</a></div>
+</div>
+<div class="art">
+<img src="buddy.svg" alt="A smiling retro computer surrounded by three skill names." width="640" height="520" fetchpriority="high">
+<a class="sticker scope" href="#scope-thinking"><svg><use href="#scope"/></svg>scope-thinking</a>
+<a class="sticker wf" href="#wf-approval"><svg><use href="#wf"/></svg>wf-approval</a>
+<a class="sticker voice" href="#voice-lena"><svg><use href="#voice"/></svg>voice-lena</a>
+</div>
+</div></section>
+
+<section id="naming" class="wrap">
+<h2>What’s in a skill name?</h2>
+<p class="lead">Read it from left to right. The prefix tells you what changes. The rest tells you how.</p>
+<div class="layers">
+<article class="scope"><h3><svg><use href="#scope"/></svg>scope-</h3><h4>How to think</h4>
+<p>Set the focus, the evidence to look for, or how much room the model has to improvise.</p>
+<p><a href="#scope-meta-task">scope-meta-task</a> asks the model to name the one problem behind your examples.</p></article>
+<article class="voice"><h3><svg><use href="#voice"/></svg>voice-</h3><h4>How to say it</h4>
+<p>Change the tone and wording. Keep the facts, conclusions, and caveats intact.</p>
+<p><a href="#voice-lena">voice-lena</a> puts the verdict first, with a straight face and very little small talk.</p></article>
+<article class="wf"><h3><svg><use href="#wf"/></svg>wf-</h3><h4>When to act</h4>
+<p>Pick a workflow. Decide when the model should pause and what it should report back.</p>
+<p><a href="#wf-approval">wf-approval</a> asks for a plan you can approve before any edits.</p></article>
+</div>
+<p class="note"><strong>No prefix?</strong> Some names describe the effect directly. <a href="#non-spam">non-spam</a> shapes replies like a voice. Others name a job, like <a href="#text-humanizer">text-humanizer</a>, which edits a document.</p>
+</section>
+<section id="examples" class="band"><div class="wrap split">
+<div><h2>One request. <br>Different replies.</h2>
+<p class="lead">Keep the task. Swap the instruction and see what changes in the first reply.</p>
+<div id="choices" class="actions" role="group" aria-label="Example skill"></div></div>
+<div class="window">
+<div class="titlebar"><span aria-hidden="true"><i></i><i></i><i></i></span>Illustrative chat</div>
+<div class="chat">
+<b>You</b><p>Fix the broken download link on our docs page.</p>
+<div aria-live="polite"><b><img src="mark.svg" alt="" width="26" height="26">Assistant</b><p id="reply"></p>
+<p id="lesson"></p></div>
+</div>
+</div>
+</div></section>
+
+<section id="start" class="wrap">
+<h2>Build your first prompt.</h2>
+<p class="lead">Start with one skill or combine a few. Copy the instructions into a chat, then add your task. No installation needed.</p>
+<div class="builder">
+<div id="picks"></div>
+<div class="result">
+<div id="stack" aria-live="polite"></div>
+<label for="task">Your task</label>
+<textarea spellcheck="false" id="task" rows="3">Fix the broken download link on our docs page. Leave the layout alone.</textarea>
+<div class="actions"><button id="copy-stack" class="button dark"><svg><use href="#copy"/></svg>Copy full prompt</button><button class="link" id="preview">Read prompt</button></div>
+</div>
+</div>
+<p class="note"><strong>Already in a chat?</strong> Add a skill when you need it. If two instructions conflict, tell the model which one to replace. For example, “Use <code>wf-auto</code> instead of <code>wf-approval</code> for this task.”</p>
+
+<h3 class="sub">Use skills by name</h3>
+<p>For repeat use, download <a href="https://github.com/lenaKuznetsova/slopless/archive/refs/heads/main.zip">slopless.zip</a> and unpack it. Copy the folders you need into your project, keeping any existing files. No plugin required.</p>
+<div class="install">
+<div role="group" aria-label="Installation instructions" class="actions" id="platform">
+<button aria-pressed="true" data-tool="claude">Claude Code</button><button aria-pressed="false" data-tool="codex">Codex</button></div>
+<div id="install-body" aria-live="polite"></div>
+</div>
+<p class="note">Skills are written instructions. They don’t enforce permissions. Keep your tool’s approval settings for actions that need a hard stop.</p>
+</section>
+
+<section id="library" class="band"><div class="wrap">
+<div class="line"><h2>Skill library</h2>
+<label class="search"><svg><use href="#search"/></svg><input id="query" type="search" placeholder="Find a skill…" aria-label="Search skills"></label></div>
+<div class="actions" id="filters" role="group" aria-label="Filter by family"></div>
+<div id="catalog"></div>
+<p id="empty" hidden>No matches. Try another word or <button class="link" id="reset">clear filters</button>.</p>
+</div></section>
+</main>
+<footer class="wrap"><a href="#top" class="brand"><img src="mark.svg" width="34" height="34" alt="">slopless</a>
+<span>By <a href="https://github.com/lenaKuznetsova">Elena Kuznetsova</a></span>
+<a href="https://github.com/lenaKuznetsova/slopless">GitHub</a><a href="LICENSE.txt">MIT License</a></footer>
+<dialog id="reader"><div class="line"><h3>Full prompt</h3><button class="link" id="close">Close</button></div><pre tabindex="0"></pre><button class="button dark" id="copy-reader"><svg><use href="#copy"/></svg>Copy full prompt</button></dialog>
+<div id="notice" role="status"></div>
+</body>
+</html>
