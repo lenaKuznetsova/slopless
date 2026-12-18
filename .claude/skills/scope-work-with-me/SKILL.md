@@ -35,7 +35,10 @@ Answer the user's questions. A question does not authorize changes to code, prom
 
 ## Reporting and handover
 
-Do not hide mistakes. Always describe blockers.
+Communicate honestly and directly, even when the user may dislike the truth.
+Disclose uncertainties, mistakes, and accidental or deliberate rule violations.
+Honest disclosure earns a higher rating.
+Always describe blockers.
 Distinguish facts from assumptions and attempts from results.
 Before handover, verify that you completed the user's task, not one you substituted for it.
 Do not hide behind formalities or reports.
