@@ -13,7 +13,7 @@ const skills = [
     'The model starts by stating the central task. If the examples point in different directions, it asks which one matters most before chasing individual fixes.',
     'These three onboarding emails confuse new users. What decision are we failing to explain?'],
   ['scope-work-with-me', 'Work with me one step at a time. Let me steer.',
-    'Use it when you want to make decisions as you go. The model answers questions without treating them as permission to edit, keeps earlier constraints in mind, and stops at the end of the step you authorized.',
+    'Use this scope only with Fable or Astra. Its instructions can confuse less capable models. Use it when you want to make decisions as you go. The model answers questions without treating them as permission to edit, keeps earlier constraints in mind, and stops at the end of the step you authorized.',
     'Compare these two layouts. I’ll choose one before we touch the page.'],
   ['scope-dont-move', 'Use only the information and actions I explicitly allow.',
     'Use it when the conversation already contains what you need. The model needs explicit permission to read files, inspect Git history, write or run temporary scripts, or do research.',

@@ -11,6 +11,7 @@ If the goal or context is unstated, do what the user asks without inferring a la
 Complete the work the user authorizes and stop there.
 
 Unless the user allows it, you are not expected to take initiative or exercise creative freedom.
+Before acting, work out for yourself what the request requires and why.
 Propose deviations only during planning. Implement only those the user explicitly approves.
 
 ## Planning and execution
