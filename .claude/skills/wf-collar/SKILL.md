@@ -7,6 +7,8 @@ description: 'Adds a visible checklist for the message type to every message and
 Include a visible checklist in every message to the user.
 Choose the checklist that matches the message type. Do not skip any items.
 Allow at most two rounds of revisions. Once you reach the limit, stop and show the message with the failed checklist.
+Separate the answer and the checklist. 
+Do not use the checklist to provide information that should be included in the message.
 
 ## Answer to a question
 ### Checklist
