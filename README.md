@@ -68,6 +68,12 @@ replaces the built-in model instructions.
 In either tool, invoke the skills you want for the task. For example, combine `scope-think-it-through` with
 `wf-ask-me-first` to have the model weigh alternatives and ask before making changes.
 
+Use `scope-focus-on-the-hard-part` with Astra when it understands the task but keeps working around
+the hardest part. The skill puts that part first and evaluates the plan and each change against the
+original goal. It does not change the workflow.
+([Claude Code](.claude/skills/scope-focus-on-the-hard-part/SKILL.md) ·
+[Codex](.codex/skills/scope-focus-on-the-hard-part/SKILL.md))
+
 ## Contributing
 
 Pull requests are not merged directly; the author carries accepted changes over by hand.
